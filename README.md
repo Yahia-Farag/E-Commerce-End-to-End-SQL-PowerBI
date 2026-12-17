@@ -1,64 +1,92 @@
-# 🛒 E-Commerce Relational Database Design & SQL Implementation
+# 🛒 E-Commerce End-to-End Data Analytics Project (SQL Server & Power BI)
 
-A normalized relational database schema and end-to-end SQL Server implementation for an e-commerce platform, covering entity-relationship modeling, schema constraints, sample data population, and analytical/operational queries.
+An end-to-end data analytics solution covering **relational database design**, **SQL Server implementation**, **analytical view creation**, **Star Schema data modeling**, **DAX calculations**, and an **interactive 2-page Power BI dashboard**.
 
----
-
-## 📌 Project Overview
-
-This repository demonstrates the complete database lifecycle from conceptual design to analytical querying:
-- **Database Modeling:** Designed a normalized 5-table relational schema (`3NF`) handling customers, product inventory, orders, line-item order details, and payment transactions.
-- **Data Integrity:** Enforced business rules using `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `DEFAULT`, and `CHECK` constraints.
-- **SQL Development:** Wrote modular T-SQL scripts covering **DDL** (schema creation), **DML** (sample data insertion), and **DQL** (operational reporting, multi-table `JOIN`s, and revenue aggregations).
+🔗 **Live Interactive Dashboard:** *(Paste your Power BI Publish-to-Web link here)*
 
 ---
 
-## 🗂️ Entity-Relationship Diagram (ERD)
+## 📌 Project Overview & Workflow
 
-![Entity-Relationship Diagram](ERD.png)
-
----
-
-## 🔗 Relational Schema
-
-![Relational Schema](Relational%20Schema.png)
+This project demonstrates the full data analytics lifecycle for an E-Commerce platform:
+1. **Database Design & SQL Server:** Designed a normalized 5-table relational schema (`Customers`, `Products`, `Orders`, `Order_Items`, `Payments`) with proper constraints and relationships.
+2. **Data Preparation (SQL Views):** Created two clean analytical views (`vw_Sales_Details` and `vw_Order_Payments`) to calculate line-item revenue, total cost, and net profit while joining dimensions.
+3. **Data Modeling (Power BI):** Built a clean Star Schema connecting `Dim_Date` and `vw_Order_Payments` to `vw_Sales_Details`.
+4. **DAX & Visualization:** Developed dynamic KPIs (including MoM Revenue Growth %, Profit Margin %, and Refund Rate %) across a 2-page executive dashboard.
 
 ---
 
-## 🗃️ Database Structure
+## 🗄️ 1. Database Design (Relational Schema)
 
-| Table Name | Description | Key Constraints & Business Rules |
-| :--- | :--- | :--- |
-| **`Customers`** | Stores customer profile and contact information. | `Customer_ID` (PK, Identity), `Email` & `Phone` (`UNIQUE`), `City` (`DEFAULT 'Cairo'`). |
-| **`Products`** | Tracks product catalog, categories, pricing, and stock levels. | `Product_ID` (PK, Identity), `Price > 0`, `Stock_Quantity >= 0`. |
-| **`Orders`** | Records customer orders, timestamps, statuses, and totals. | `Order_ID` (PK, Identity), `Customer_ID` (FK), `Order_Status` (`CHECK` enum), `Total_Amount >= 0`. |
-| **`Order_Items`** | Junction table resolving the many-to-many relationship between orders and products. | `Order_item_ID` (PK, Identity), `Order_ID` (FK), `Product_ID` (FK), `Quantity > 0`, `Unit_Price > 0`. |
-| **`Payments`** | Logs payment methods, paid amounts, and transaction statuses per order. | `Payment_ID` (PK, Identity), `Order_ID` (FK), `Payment_Method` & `Payment_Status` (`CHECK` enums), `Amount_Paid >= 0`. |
+![Relational Schema](Relational_Schema.png)
+
+* **5 Normalized Tables:** `Customers`, `Products`, `Orders`, `Order_Items`, `Payments`
+* **Key Features:** Primary/Foreign Key constraints, data integrity rules, and structured relationships (`1:M`).
 
 ---
 
-## 📊 Key Analytical & Operational Queries
+## ⚙️ 2. SQL Analytical Views
 
-The [`Ecommerce.sql`](Ecommerce.sql) script includes 7 ready-to-run T-SQL queries:
-1. **Customer Directory:** Retrieves all registered customers sorted by registration date.
-2. **Inventory & Low-Stock Alerts:** Flags products with stock below 10 units using `CASE` logic.
-3. **Order Summary:** Joins `Orders` and `Customers` to display order statuses and customer locations.
-4. **Order Line-Item Breakdown:** Multi-table `INNER JOIN` across `Order_Items`, `Orders`, `Customers`, and `Products` calculating item subtotals.
-5. **Payment Tracking:** Uses `LEFT JOIN` to monitor paid, pending, and refunded orders.
-6. **Customer Lifetime Value (CLV):** Aggregates total orders and total spending per customer using `GROUP BY` and `ISNULL`.
-7. **Revenue by Payment Method:** Calculates collected revenue (`Paid`) segmented by payment method.
+To streamline reporting in Power BI, two SQL views were created to handle joins, date casting, and financial calculations at the database layer:
+
+### `vw_Sales_Details`
+Calculates `Gross_Revenue`, `Net_Revenue`, `Total_Cost`, and `Net_Profit` per order item joined with product and customer attributes.
+![SQL View Sales Details](View_1.png)
+
+### `vw_Order_Payments`
+Tracks order status, shipping costs, payment methods, amounts paid, and payment status.
+![SQL View Order Payments](View_2.png)
 
 ---
 
-## 🚀 How to Run
+## 🧩 3. Power BI Data Model (Star Schema)
 
-1. Open **SQL Server Management Studio (SSMS)** and connect to your local SQL Server instance.
-2. Open the **`Ecommerce.sql`** file.
-3. Execute `CREATE DATABASE ECommerce_DB;` first, then run the remaining script to create the tables, insert sample records, and execute the analytical queries.
+![Data Model](Data%20Model.png)
+
+* **One-to-Many (`1:*`)** relationships from `Dim_Date` and `vw_Order_Payments` to `vw_Sales_Details`.
+* Clean separation of time intelligence (`Dim_Date`), payment transactions, and sales details.
+
+---
+
+## 📊 4. Interactive Power BI Dashboard
+
+### Page 1: Executive Summary
+High-level performance tracking featuring **Total Revenue ($574.98K)**, **MoM Growth (+12.68%)**, **Net Profit ($199.4K)**, **Total Orders (120)**, **AOV ($4.79K)**, monthly trends, top cities, sales channels, and top 8 products by revenue.
+![Executive Summary Dashboard](Dashboard_1.png)
+
+### Page 2: Products & Payments Analysis
+Deep dive into profitability and payment behavior featuring **Profit Margin (34.68%)**, **Refund Rate (20%)**, **Total Cost ($375.58K)**, net profit by category, completed payment methods distribution, top 5 products by profit margin %, and profit vs. cost across sub-categories.
+![Products and Payments Analysis Dashboard](Dashboard_2.png)
+
+---
+
+## 💡 Key Business Insights
+
+* **Top Revenue Channel:** The **Mobile App** drives the highest revenue (**$200K**), outperforming Instagram (**$136K**), Website (**$125K**), and Facebook (**$114K**).
+* **Geographic Performance:** **Alexandria** leads in revenue (**$197K**), followed by **Cairo** (**$161K**), **Mansoura** (**$139K**), and **Giza** (**$78K**).
+* **Digital Payment Dominance:** Over **81%** of successfully paid amounts come from digital methods (**Wallet: 45.12%** and **Credit Card: 36.83%**), while **Cash** accounts for **18.05%**.
+* **Revenue vs. Margin Paradox:** High-ticket items like the **24-inch IPS Monitor** drive the most revenue (**$150.55K**), while smaller accessories like **Smart Watch Strap (62.80%)**, **Leather Wallet (58.81%)**, and **Ceramic Coffee Mug (57.50%)** generate the highest profit margins.
+* **Refunds Alert:** The overall **Refund Rate is 20%** (30 refunded orders), highlighting an area for operational review.
+
+---
+
+## 🚀 Business Recommendations
+
+1. **Invest in the Mobile App:** Prioritize push notifications, loyalty perks, and app-exclusive bundles to capitalize on the top-performing channel.
+2. **Promote High-Margin Cross-Sells:** Bundle high-margin accessories (e.g., Smart Watch Straps, Leather Wallets) with high-revenue Electronics and Fashion purchases to boost overall net profit.
+3. **Streamline Digital Checkout:** Offer incentives for **Wallet** and **Credit Card** payments to minimize cash-handling friction and lower cancellation/refund rates.
+4. **Investigate Refund Drivers:** Audit the 30 refunded orders to identify whether returns are concentrated in specific product categories, shipping cities, or payment methods.
 
 ---
 
 ## 🛠️ Tools & Technologies
-- **Database Engine:** Microsoft SQL Server
-- **IDE:** SQL Server Management Studio (SSMS)
-- **Schema Design:** dbdiagram.io (DBML)
+
+* **Database & ETL:** Microsoft SQL Server (SSMS), T-SQL (DDL, DML, DQL, Views)
+* **Data Modeling & BI:** Microsoft Power BI, Power Query, Star Schema, DAX
+* **Documentation & Design:** dbdiagram.io, GitHub
+
+---
+
+## 👤 Author
+
+**Yahia Farag** — Data Analyst (SQL | Power BI | Excel)

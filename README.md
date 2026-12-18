@@ -18,7 +18,7 @@ This project demonstrates the full data analytics lifecycle for an E-Commerce pl
 
 ## 🗄️ 1. Database Design (Relational Schema)
 
-![Relational Schema](Relational_Schema.png)
+![Relational Schema](Documentation/Relational_Schema.png)
 
 - **5 Normalized Tables:** `Customers`, `Products`, `Orders`, `Order_Items`, `Payments`
 - **Key Features:** Primary/Foreign Key constraints, data integrity rules, and structured relationships (`1:M`).
@@ -45,17 +45,17 @@ To streamline reporting in Power BI, two SQL views were created to handle joins,
 
 ### `vw_Sales_Details`
 Calculates `Gross_Revenue`, `Net_Revenue`, `Total_Cost`, and `Net_Profit` per order item joined with product and customer attributes.
-![SQL View Sales Details](View_1.png)
+![SQL View Sales Details](Documentation/View_1.png)
 
 ### `vw_Order_Payments`
 Tracks order status, shipping costs, payment methods, amounts paid, and payment status.
-![SQL View Order Payments](View_2.png)
+![SQL View Order Payments](Documentation/View_2.png)
 
 ---
 
 ## 🧩 4. Power BI Data Model (Star Schema)
 
-![Data Model](Data%20Model.png)
+![Data Model](Documentation/Data%20Model.png)
 
 - **One-to-Many (`1:*`)** relationships from `Dim_Date` and `vw_Order_Payments` to `vw_Sales_Details`.
 - Clean separation of time intelligence (`Dim_Date`), payment transactions, and sales details.
@@ -66,11 +66,11 @@ Tracks order status, shipping costs, payment methods, amounts paid, and payment 
 
 ### Page 1: Executive Summary
 High-level performance tracking featuring **Total Revenue ($574.98K)**, **MoM Growth (+12.68%)**, **Net Profit ($199.4K)**, **Total Orders (120)**, **AOV ($4.79K)**, monthly trends, top cities, sales channels, and top 8 products by revenue.
-![Executive Summary Dashboard](Dashboard_1.png)
+![Executive Summary Dashboard](Dashboard/Dashboard_1.png)
 
 ### Page 2: Products & Payments Analysis
 Deep dive into profitability and payment behavior featuring **Profit Margin (34.68%)**, **Refund Rate (20%)**, **Total Cost ($375.58K)**, net profit by category, completed payment methods distribution, top 5 products by profit margin %, and profit vs. cost across sub-categories.
-![Products and Payments Analysis Dashboard](Dashboard_2.png)
+![Products and Payments Analysis Dashboard](Dashboard/Dashboard_2.png)
 
 ---
 
